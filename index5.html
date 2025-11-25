@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="studentApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngularJS Student Add + Sort Button</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: #eef2f3;
+            padding: 20px;
+        }
+        .card{
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        input{
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+        }
+        button{
+            padding: 10px 20px;
+            background: darkblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        button:hover{
+            background: blue;
+        }
+    </style>
+</head>
+
+<body ng-controller="studentCtrl">
+
+    <h1>AngularJS Student App with Sort Button</h1>
+
+    <!-- Add Student Form -->
+    <div class="card">
+        <h2>Add New Student</h2>
+
+        <input type="text" ng-model="newName" placeholder="Enter Student Name">
+        <input type="text" ng-model="newDept" placeholder="Enter Department">
+
+        <button ng-click="addStudent()">Add Student</button>
+        <button ng-click="sortStudents()">Sort A–Z</button>
+    </div>
+
+    <!-- Student List -->
+    <div class="card">
+        <h2>Student List</h2>
+
+        <ul>
+            <li ng-repeat="s in students">
+                {{ s.name }} — {{ s.department }}
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        var app = angular.module("studentApp", []);
+
+        app.controller("studentCtrl", function($scope){
+
+            // initial list
+            $scope.students = [
+                {name: "Kavin", department: "CSE"},
+                {name: "Priya", department: "ECE"},
+                {name: "Rahul", department: "IT"}
+            ];
+
+            // add student
+            $scope.addStudent = function(){
+                if($scope.newName && $scope.newDept){
+                    $scope.students.push({
+                        name: $scope.newName,
+                        department: $scope.newDept
+                    });
+
+                    $scope.newName = "";
+                    $scope.newDept = "";
+                }
+            };
+
+            // SORT FUNCTION (A–Z)
+            $scope.sortStudents = function(){
+                $scope.students.sort(function(a, b){
+                    return a.name.localeCompare(b.name);
+                });
+            };
+
+        });
+    </script>
+
+</body>
+</html>

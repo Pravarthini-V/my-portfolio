@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form with Animations</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background: #4b6cb7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Animation Types */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-120px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes rotateIn {
+            from { transform: rotate(-180deg); opacity: 0; }
+            to { transform: rotate(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #4b6cb7; }
+            100% { box-shadow: 0 0 15px #4b6cb7; }
+        }
+
+        /* Registration Form Styling */
+        .form-box {
+            width: 380px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .form-box h3 {
+            text-align: center;
+            margin-bottom: 10px;
+            animation: slideIn 1s ease-out;
+        }
+
+        .form-box img {
+            width: 90px;
+            display: block;
+            margin: 0 auto 10px auto;
+            animation: rotateIn 2s ease-in-out;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            animation: fadeIn 1.4s ease-in;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            animation: zoomIn 1.4s ease-in-out;
+        }
+        .submit-btn:hover {
+            animation: glow 1s infinite alternate;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Student Registration Form</h1>
+</header>
+
+<div class="container">
+    <div class="form-box">
+        <img src="https://via.placeholder.com/90" alt="College Logo" />
+        <h3>Admission Form</h3>
+
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Phone Number" required>
+            <input type="date" required>
+
+            <select required>
+                <option value="">Select Course</option>
+                <option>B.Sc Computer Science</option>
+                <option>BCA</option>
+                <option>B.Com</option>
+                <option>BBA</option>
+                <option>B.Sc Mathematics</option>
+            </select>
+
+            <textarea placeholder="Address" rows="3" required></textarea>
+
+            <button class="submit-btn">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

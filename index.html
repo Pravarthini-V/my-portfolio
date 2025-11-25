@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Responsive Webpage</title>
+  <meta name="description" content="A clean, single-file example webpage built with semantic HTML, CSS, and a little JS." />
+  <style>
+    /* Basic reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#222}
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    header{background:linear-gradient(90deg,#4b6cb7,#182848);color:#fff;padding:1rem}
+    .container{max-width:960px;margin:0 auto;padding:1rem}
+
+    nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{font-weight:700;font-size:1.2rem}
+    .nav-links{display:flex;gap:1rem}
+    .nav-links a{padding:.4rem .6rem;border-radius:6px}
+    .nav-toggle{display:none;border:0;background:transparent;color:white;font-size:1.1rem}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:center;padding:2rem 0}
+    .hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:.5rem}
+    .hero p{line-height:1.5}
+    .card{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(16,24,40,.08)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+    .feature{padding:1rem;background:linear-gradient(180deg,#f8fafc,#fff);border-radius:10px}
+    .feature h3{margin-bottom:.5rem}
+
+    /* Footer */
+    footer{padding:1rem 0;text-align:center;color:#666}
+
+    /* Contact form */
+    form{display:flex;flex-direction:column;gap:.6rem}
+    input[type=text],input[type=email],textarea{width:100%;padding:.6rem;border:1px solid #d1d5db;border-radius:8px}
+    button{background:#2563eb;color:#fff;border:0;padding:.6rem .8rem;border-radius:8px;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:830px){
+      .hero{grid-template-columns:1fr;}
+      .nav-links{display:none}
+      .nav-toggle{display:inline-block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MySite</div>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <h1>Clean, semantic HTML — ready to use</h1>
+        <p>This single-file template demonstrates semantic tags, responsive layout, accessible controls, and a simple contact form. Use it as a starter for small projects or learning exercises.</p>
+        <p style="margin-top:.8rem;"><a href="#contact">Get in touch →</a></p>
+      </div>
+
+      <aside class="card">
+        <h2>Quick facts</h2>
+        <ul>
+          <li>Responsive layout</li>
+          <li>Accessible navigation</li>
+          <li>Minimal JS</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="features">
+      <h2 style="margin:1rem 0">Features</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Semantic structure</h3>
+          <p>Uses header, nav, main, section, article, aside, and footer for clear document flow.</p>
+        </article>
+        <article class="feature">
+          <h3>Responsive</h3>
+          <p>Grid and flexible units adapt to mobile and desktop screens.</p>
+        </article>
+        <article class="feature">
+          <h3>Accessible</h3>
+          <p>Keyboard-friendly navigation, readable contrast, and properly labeled form fields.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1.5rem">
+      <h2>Contact</h2>
+      <div class="card" style="margin-top:.8rem">
+        <form id="contactForm" novalidate>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+
+          <div style="display:flex;gap:.6rem;align-items:center;margin-top:.4rem">
+            <button type="submit">Send</button>
+            <div id="formStatus" aria-live="polite" style="color:#064e3b;font-weight:600"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> MySite — Built with plain HTML, CSS & JavaScript</small>
+    </div>
+  </footer>
+
+  <script>
+    // Nav toggle for small screens
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', ()=>{
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      if(navLinks.style.display === 'flex') navLinks.style.display = '';
+      else navLinks.style.display = 'flex';
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple client-side form handling
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){
+        status.textContent = 'Please complete all fields.';
+        status.style.color = '#b91c1c';
+        return;
+      }
+      // This demo does not send data — show a success message
+      status.style.color = '#064e3b';
+      status.textContent = 'Thanks — your message was received (demo).';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Web Page with jQuery Events</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f2f2f2;
+        }
+
+        .box{
+            width: 150px;
+            height: 150px;
+            background: royalblue;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        #message{
+            font-size: 18px;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        input{
+            padding: 10px;
+            width: 220px;
+            border-radius: 5px;
+            border: 1px solid #444;
+        }
+
+        button{
+            padding: 10px 20px;
+            border: none;
+            background: darkgreen;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Web Page with jQuery Event Handling</h1>
+
+    <div class="box" id="box">Hover / Click Me</div>
+
+    <button id="toggleBtn">Show / Hide Box</button>
+
+    <br><br>
+
+    <input type="text" id="nameInput" placeholder="Type your name…">
+    <p id="message"></p>
+
+    <script>
+        $(document).ready(function(){
+
+            // Click Event
+            $("#box").click(function(){
+                $(this).css("background", "tomato");
+                $(this).text("Clicked!");
+            });
+
+            // Double Click Event
+            $("#box").dblclick(function(){
+                $(this).css("background", "royalblue");
+                $(this).text("Double Clicked!");
+            });
+
+            // Hover Event
+            $("#box").hover(
+                function(){ $(this).css("transform", "scale(1.1)"); },
+                function(){ $(this).css("transform", "scale(1)"); }
+            );
+
+            // Toggle Show/Hide
+            $("#toggleBtn").click(function(){
+                $("#box").fadeToggle(600);
+            });
+
+            // Keyup Event
+            $("#nameInput").keyup(function(){
+                let name = $(this).val();
+                $("#message").text("Hello, " + name);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
